@@ -288,13 +288,19 @@ The club believes that young people are not only the future of a community but a
       <section className="-mx-4 bg-slate-100 px-4 py-12">
         <div className="mx-auto w-full max-w-6xl sm:px-2 lg:px-4">
           <header className="mx-auto mb-10 max-w-3xl text-center">
-            <h2 className="text-3xl font-bold text-blue-700 sm:text-4xl">
-              Meet Our Team
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-amber-700 sm:text-sm">
+              The people behind our purpose
+            </p>
+            <h2 className="text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+              Meet <span className="text-blue-700">Our Team</span>
             </h2>
-            <p className="mt-3 text-base italic leading-relaxed text-slate-700">
-              Behind our mission is a dedicated team of dreamers, doers, and
-              community advocates. Get to know the people turning compassion
-              into action.
+            <span
+              className="mx-auto mt-4 block h-1 w-16 rounded-full bg-amber-500"
+              aria-hidden="true"
+            />
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+              Dedicated leaders and members working together to serve Nangkhel
+              and turn our shared mission into meaningful community action.
             </p>
           </header>
 
