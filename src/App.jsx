@@ -1,6 +1,6 @@
 
 import { useEffect } from "react";
-import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -32,7 +32,7 @@ function App() {
       <main className={`flex flex-1 flex-col ${isActivityGallery ? "" : "px-4 pt-[76px]"}`}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<Home />} />
+          <Route path="/about" element={<Navigate to="/" replace />} />
           <Route path="/ourjourney" element={<OurJourney />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/activities" element={<Activities />} />

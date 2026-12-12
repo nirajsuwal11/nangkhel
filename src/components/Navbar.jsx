@@ -5,7 +5,6 @@ import {
   CalendarDays,
   ChevronRight,
   HeartHandshake,
-  Info,
   Mail,
   Menu,
   Route,
@@ -15,7 +14,6 @@ import {
 import logo from "../assets/logo.png";
 
 const links = [
-  { label: "About", to: "/about", icon: <Info size={18} strokeWidth={1.9} aria-hidden="true" /> },
   { label: "Journey", to: "/ourjourney", icon: <Route size={18} strokeWidth={1.9} aria-hidden="true" /> },
   { label: "Events", to: "/projects", icon: <CalendarDays size={18} strokeWidth={1.9} aria-hidden="true" /> },
   { label: "Donate", to: "/donate", icon: <HeartHandshake size={18} strokeWidth={1.9} aria-hidden="true" /> },
@@ -214,7 +212,7 @@ export default function Navbar() {
             <Link
               to="/donate"
               onClick={closeMenu}
-              className="group mt-auto flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 p-4 text-slate-950 shadow-md shadow-amber-900/10 transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              className="group mt-4 flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 p-4 text-slate-950 shadow-md shadow-amber-900/10 transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
             >
               <span>
                 <span className="block text-xs font-semibold text-amber-950/75">
