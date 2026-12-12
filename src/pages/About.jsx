@@ -2,9 +2,8 @@ import React, { useState } from "react";
 import bgImage from "../assets/image.png";
 import logo from "../assets/logo.png";
 import { Eye, Leaf, Target } from "lucide-react";
-import { Link } from "react-router-dom";
 import PersonCard from "../components/PersonCard";
-import manish from "../assets/comittee/manish.jpg";
+import rohit from "../assets/comittee/Rohit.jpeg";
 import sunil from "../assets/comittee/sunil.jpg";
 import bishal from "../assets/comittee/bishal.png";
 import shristi from "../assets/comittee/shristi.png";
@@ -12,13 +11,12 @@ import manishSuku from "../assets/comittee/manish-suku.png";
 import bikash from "../assets/comittee/bikash.jpg";
 import kabina from "../assets/comittee/kabina.png";
 import ujjwala from "../assets/comittee/ujjwala.png";
-import ujjwal from "../assets/comittee/ujwol.png";
+import ujjwol from "../assets/comittee/ujwol.png";
 import ambika from "../assets/comittee/ambika.png";
 import shramit from "../assets/comittee/shramit.png";
 import sushan from "../assets/comittee/sushan.png";
 import rojina from "../assets/comittee/rojina.png";
-import goldson from "../assets/comittee/goldson.png";
-import niraj from "../assets/comittee/niraj-suwal.jpg";
+import niraj from "../assets/comittee/Niraj.jpeg";
 
 
 import educationalAwareness from "../assets/workareas/educational.jpg";
@@ -30,27 +28,26 @@ import youth from "../assets/workareas/youth activities.jpg";
 
 
 const team = [
-  { name: "Manish Byanju", role: "Chairman", img: manish },
-  { name: "Sunil Banmala", role: "Vice - Chairman", img: sunil },
-  { name: "Bishal Sukkubhattu", role: "Secretary", img: bishal },
-  { name: "Shristi Kasula", role: "Assistant - Secratary", img: shristi },
-  { name: "Manish Sukubhattu", role: "Accountant", img: manishSuku },
-  { name: "Bikash Byanju", role: "Member", img: bikash },
+  { name: "Bikash Byanju", role: "Chairman", img: bikash },
+  { name: "Rojina Byanju", role: "Vice Chairman", img: rojina },
+  { name: "Sunil Banmala", role: "Secretary", img: sunil },
+  { name: "Bishal Sukubhattu", role: "Vice - Secretary", img: bishal },
+  { name: "Sushan Byanju", role: "Accountant", img: sushan },
+  { name: "Shristi Kasula", role: "Member", img: shristi },
+  { name: "Manish Sukkubhattu", role: "Member", img: manishSuku },
   { name: "Kabina Byanju", role: "Member", img: kabina },
-  { name: "Ujjwala Byanju", role: "Member", img: ujjwala },
-  { name: "Ujjwal Byanju", role: "Member", img: ujjwal },
-  { name: "Ambika Suwal", role: "Member", img: ambika },
   { name: "Shramit Kasula", role: "Member", img: shramit },
-  { name: "Sushan Byanju", role: "Member", img: sushan },
-  { name: "Rojina Byanju", role: "Member", img: rojina },
-  { name: "Goldson Sukubhattu", role: "Member", img: goldson },
+  { name: "Ujjwala Byanju", role: "Member", img: ujjwala },
+  { name: "Ujjwol Byanju", role: "Member", img: ujjwol },
+  { name: "Ambika Byanju", role: "Member", img: ambika },
   { name: "Niraj Suwal", role: "Member", img: niraj },
+  { name: "Rohit Kasula", role: "Member", img: rohit },
 ];
 
 const chairman = team.find((member) => member.role === "Chairman");
-const viceChairman = team.find((member) => member.role === "Vice - Chairman");
+const viceChairman = team.find((member) => member.role === "Vice Chairman");
 const officers = team.filter((member) =>
-  ["Secretary", "Assistant - Secratary", "Accountant"].includes(member.role),
+  ["Secretary", "Vice - Secretary", "Accountant"].includes(member.role),
 );
 const members = team.filter((member) => member.role === "Member");
 
@@ -350,15 +347,27 @@ The club believes that young people are not only the future of a community but a
                   Members
                 </h3>
                 <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:grid-cols-4">
-                  {members.map((member) => (
-                    <PersonCard
-                      key={member.name}
-                      name={member.name}
-                      role={member.role}
-                      img={member.img}
-                      bio={member.bio}
-                    />
-                  ))}
+                  {members.map((member) => {
+                    const isRohit = member.name === "Rohit Kasula";
+
+                    return (
+                      <div
+                        key={member.name}
+                        className={
+                          isRohit
+                            ? "col-span-2 w-[calc((100%-1.5rem)/2)] justify-self-center sm:col-span-1 sm:w-full lg:col-span-2 lg:col-start-2 lg:w-[calc((100%-2rem)/2)]"
+                            : undefined
+                        }
+                      >
+                        <PersonCard
+                          name={member.name}
+                          role={member.role}
+                          img={member.img}
+                          bio={member.bio}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
